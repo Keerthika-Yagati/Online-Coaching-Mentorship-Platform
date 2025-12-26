@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>My Earnings | MentorHub</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+
+<body class="bg-slate-50 flex h-screen">
+
+<aside class="w-64 bg-indigo-950 p-6 flex flex-col text-indigo-200">
+    <div class="text-white text-2xl font-bold mb-10">MentorHub</div>
+    <nav class="space-y-2 flex-1">
+        <a href="mentor-dashboard.html" class="p-3 flex items-center hover:bg-indigo-900 rounded">
+            <i class="fas fa-home mr-3"></i> Overview
+        </a>
+        <a href="mentor-requests.html" class="p-3 flex items-center hover:bg-indigo-900 rounded">
+            <i class="fas fa-envelope-open-text mr-3"></i> Session Requests
+        </a>
+        <a href="#" class="bg-indigo-700 p-3 flex items-center rounded shadow">
+            <i class="fas fa-wallet mr-3"></i> My Earnings
+        </a>
+    </nav>
+</aside>
+
+<main class="flex-1 p-10 overflow-y-auto">
+
+<h1 class="text-3xl font-bold mb-8">Financial Overview</h1>
+
+<div class="grid md:grid-cols-3 gap-6 mb-10">
+    <div class="bg-white p-8 rounded-3xl border">
+        <p class="text-xs uppercase text-slate-400 font-bold mb-2">Total Balance</p>
+        <p id="totalBalance" class="text-4xl font-black">$0.00</p>
+        <button onclick="withdraw()" class="mt-6 w-full bg-indigo-600 text-white py-3 rounded-xl font-bold">
+            Withdraw Funds
+        </button>
+    </div>
+
+    <div class="bg-white p-8 rounded-3xl border">
+        <p class="text-xs uppercase text-slate-400 font-bold mb-2">Sessions Completed</p>
+        <p id="sessionCount" class="text-4xl font-black">0</p>
+    </div>
+</div>
+
+<div class="bg-white rounded-3xl border">
+    <div class="p-6 border-b font-bold">Transaction History</div>
+    <div id="transaction-list"></div>
+</div>
+
+</main>
+
+<script>
+function loadEarnings() {
+
+    // Logged in mentor
+    const mentor = JSON.parse(localStorage.getItem("currentUser"));
+    if (!mentor || mentor.role !== "mentor") {
+        window.location.href = "login.html";
+        return;
+    }
+
+    const key = `earnings_${mentor.email}`;
+    let data = JSON.parse(localStorage.getItem(key));
+
+    if (!data) {
+        data = { total: 0, sessions: [] };
+        localStorage.setItem(key, JSON.stringify(data));
+    }
+
+    document.getElementById("totalBalance").innerText = `$${data.total.toFixed(2)}`;
+    document.getElementById("sessionCount").innerText = data.sessions.length;
+
+    const list = document.getElementById("transaction-list");
+    list.innerHTML = "";
+
+    if (data.sessions.length === 0) {
+        list.innerHTML = `<p class="p-10 text-center text-slate-400 italic">
+            No earnings recorded yet.
+        </p>`;
+        return;
+    }
+
+    data.sessions.forEach(s => {
+        list.innerHTML += `
+            <div class="p-6 flex justify-between hover:bg-slate-50">
+                <div>
+                    <p class="font-bold">Session with ${s.mentee}</p>
+                    <p class="text-xs text-slate-400">${s.date}</p>
+                </div>
+                <p class="font-bold text-green-600">+$${s.amount}</p>
+            </div>
+        `;
+    });
+}
+
+// Demo earnings (FOR PROJECT PURPOSE)
+function addDemoEarning() {
+    const mentor = JSON.parse(localStorage.getItem("currentUser"));
+    const key = `earnings_${mentor.email}`;
+    let data = JSON.parse(localStorage.getItem(key));
+
+    data.sessions.push({
+        mentee: "Demo Student",
+        amount: 50,
+        date: new Date().toDateString()
+    });
+
+    data.total += 50;
+    localStorage.setItem(key, JSON.stringify(data));
+    loadEarnings();
+}
+
+function withdraw() {
+    alert("Withdrawal request sent (Demo)");
+}
+
+window.onload = loadEarnings;
+</script>
+
+<!-- TEMP BUTTON FOR DEMO -->
+<button onclick="addDemoEarning()"
+style="position:fixed;bottom:20px;right:20px"
+class="bg-green-600 text-white px-6 py-3 rounded-xl font-bold">
++ Add Demo Session
+</button>
+
+</body>
+</html>

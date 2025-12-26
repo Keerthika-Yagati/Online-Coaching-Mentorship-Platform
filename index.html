@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MentorFlow | Connect & Grow</title>
+
+    <!-- Tailwind -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Icons -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+
+    <style>
+        html { scroll-behavior: smooth; }
+        .hero-gradient { background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%); }
+        .feature-card { transition: all 0.3s ease; }
+        .feature-card:hover { transform: translateY(-10px); background: white; border-color: #3b82f6; }
+    </style>
+</head>
+
+<body class="bg-white font-sans text-slate-900">
+
+<!-- ================= NAVBAR ================= -->
+<nav class="fixed w-full bg-white/80 backdrop-blur-md z-50 border-b border-slate-100">
+    <div class="max-w-7xl mx-auto px-6 h-20 flex justify-between items-center">
+        <div class="text-2xl font-black text-blue-600 flex items-center">
+            <i class="fas fa-graduation-cap mr-2"></i> MENTORFLOW
+        </div>
+        <div class="hidden md:flex gap-8 text-sm font-bold uppercase tracking-widest text-slate-600">
+            <a href="#features" class="hover:text-blue-600">Features</a>
+            <a href="login.html" class="bg-blue-600 text-white px-5 py-2 rounded-lg hover:bg-blue-700">
+                Login
+            </a>
+        </div>
+    </div>
+</nav>
+
+<!-- ================= HERO ================= -->
+<section class="hero-gradient text-white pt-32 pb-20 px-6">
+    <div class="max-w-7xl mx-auto grid md:grid-cols-2 gap-12 items-center">
+        <div>
+            <h1 class="text-5xl md:text-7xl font-black mb-6">
+                Unlock Your <span class="text-blue-400">Potential</span>
+            </h1>
+            <p class="text-xl text-slate-400 mb-10">
+                Learn from verified mentors and grow faster.
+            </p>
+            <a href="login.html"
+               class="bg-blue-600 px-8 py-4 rounded-2xl font-bold hover:bg-blue-700">
+                Start Your Journey
+            </a>
+        </div>
+
+        <img src="https://illustrations.popsy.co/blue/work-from-home.svg"
+             class="w-full max-w-lg mx-auto">
+    </div>
+</section>
+
+<!-- ================= FEATURES ================= -->
+<section id="features" class="py-24 px-6 max-w-7xl mx-auto">
+    <div class="text-center mb-20">
+        <h2 class="text-4xl font-bold mb-4">Built for Growth</h2>
+        <div class="w-20 h-1.5 bg-blue-600 mx-auto rounded-full"></div>
+    </div>
+
+    <div class="grid md:grid-cols-3 gap-8">
+        <div class="p-10 rounded-3xl bg-slate-50 border feature-card">
+            <i class="fas fa-rocket text-3xl text-blue-600 mb-4"></i>
+            <h3 class="font-bold text-xl mb-2">Projects</h3>
+            <p>Showcase your real-world projects.</p>
+        </div>
+
+        <div class="p-10 rounded-3xl bg-slate-50 border feature-card">
+            <i class="fas fa-comments text-3xl text-purple-600 mb-4"></i>
+            <h3 class="font-bold text-xl mb-2">Chat</h3>
+            <p>Direct communication with mentors.</p>
+        </div>
+
+        <div class="p-10 rounded-3xl bg-slate-50 border feature-card">
+            <i class="fas fa-shield-check text-3xl text-green-600 mb-4"></i>
+            <h3 class="font-bold text-xl mb-2">Verified Mentors</h3>
+            <p>Only approved professionals guide you.</p>
+        </div>
+    </div>
+</section>
+
+<!-- ================= ROLE SELECTION ================= -->
+<section class="py-24 bg-slate-50">
+    <div class="max-w-5xl mx-auto px-6">
+        <div class="text-center mb-16">
+            <h2 class="text-4xl font-bold mb-4">Choose Your Role</h2>
+            <p class="text-slate-500">Login to continue</p>
+        </div>
+
+        <div class="grid md:grid-cols-2 gap-8">
+
+            <!-- MENTEE -->
+            <div onclick="goLogin('mentee')"
+                 class="bg-white p-12 rounded-3xl shadow border hover:border-blue-600 cursor-pointer">
+                <i class="fas fa-user-graduate text-4xl text-blue-600 mb-6"></i>
+                <h3 class="text-2xl font-bold mb-2">Mentee</h3>
+                <p>Learn, build projects, get guidance.</p>
+            </div>
+
+            <!-- MENTOR -->
+            <div onclick="goLogin('mentor')"
+                 class="bg-white p-12 rounded-3xl shadow border hover:border-indigo-600 cursor-pointer">
+                <i class="fas fa-chalkboard-teacher text-4xl text-indigo-600 mb-6"></i>
+                <h3 class="text-2xl font-bold mb-2">Mentor</h3>
+                <p>Guide students and earn.</p>
+            </div>
+
+        </div>
+
+        <div class="mt-20 text-center">
+            <button onclick="window.location.href='admin-panel.html'"
+                    class="text-xs uppercase text-gray-400 hover:text-red-500">
+                Admin Login
+            </button>
+        </div>
+    </div>
+</section>
+
+<!-- ================= FOOTER ================= -->
+<footer class="py-10 text-center text-gray-400 border-t">
+    © 2025 MentorFlow. All rights reserved.
+</footer>
+
+<!-- ================= SCRIPT ================= -->
+<script>
+function goLogin(role) {
+    localStorage.setItem("selectedRole", role);
+    window.location.href = "login.html";
+}
+</script>
+
+</body>
+</html>

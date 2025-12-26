@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Session Requests | MentorFlow</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body class="bg-slate-50 flex h-screen overflow-hidden">
+
+    <aside class="w-64 bg-indigo-950 p-6 flex flex-col shrink-0 text-indigo-200">
+        <div class="text-white text-2xl font-bold mb-10 tracking-tight">MentorHub</div>
+        <nav class="space-y-2 flex-1">
+            <a href="mentor-dashboard.html" class="p-3 rounded-xl flex items-center hover:bg-indigo-900 transition">
+                <i class="fas fa-home mr-3 w-5 text-center"></i> Overview
+            </a>
+            <a href="mentor-requests.html" class="bg-indigo-800 text-white p-3 rounded-xl flex items-center shadow-lg relative">
+                <i class="fas fa-envelope-open-text mr-3 w-5 text-center"></i> Session Requests
+                <span id="nav-badge" class="hidden absolute top-2 right-2 w-2 h-2 bg-red-500 rounded-full"></span>
+            </a>
+            <a href="mentor-earnings.html" class="p-3 rounded-xl flex items-center hover:bg-indigo-900 transition text-indigo-300">
+                <i class="fas fa-wallet mr-3 w-5 text-center"></i> My Earnings
+            </a>
+        </nav>
+    </aside>
+
+    <main class="flex-1 p-10 overflow-y-auto">
+        <header class="flex justify-between items-center mb-10">
+            <h1 class="text-3xl font-bold text-slate-800">Pending Requests</h1>
+            <div class="bg-indigo-100 text-indigo-700 px-4 py-2 rounded-full text-xs font-bold uppercase tracking-widest">
+                <span id="request-count">0</span> New Bookings
+            </div>
+        </header>
+
+        <div id="request-list" class="space-y-4">
+            </div>
+    </main>
+
+    <script>
+        function renderRequests() {
+            const bookings = JSON.parse(localStorage.getItem('mentorshipBookings')) || [];
+            const container = document.getElementById('request-list');
+            const countBadge = document.getElementById('request-count');
+            const navBadge = document.getElementById('nav-badge');
+
+            // Update Counts
+            countBadge.innerText = bookings.length;
+            if (bookings.length > 0) {
+                navBadge.classList.remove('hidden');
+            } else {
+                navBadge.classList.add('hidden');
+            }
+
+            if (bookings.length === 0) {
+                container.innerHTML = `
+                    <div class="p-20 text-center border-2 border-dashed border-slate-200 rounded-3xl animate-fade">
+                        <i class="fas fa-calendar-check text-slate-200 text-6xl mb-4"></i>
+                        <p class="text-slate-400 font-medium">Your schedule is clear! No new requests.</p>
+                    </div>`;
+                return;
+            }
+
+            container.innerHTML = bookings.map((b, i) => `
+                <div class="bg-white p-8 rounded-3xl border border-slate-100 flex justify-between items-center shadow-sm animate-fade" style="animation-delay: ${i * 0.1}s">
+                    <div class="flex items-center gap-6">
+                        <div class="w-16 h-16 bg-gradient-to-br from-indigo-500 to-purple-600 text-white rounded-2xl flex items-center justify-center text-xl font-bold shadow-lg">
+                            ${b.menteeName.charAt(0)}
+                        </div>
+                        <div>
+                            <p class="text-xs font-bold text-indigo-500 uppercase mb-1 tracking-tighter">New Mentee Request</p>
+                            <h3 class="text-2xl font-bold text-slate-800">${b.menteeName}</h3>
+                            <p class="text-slate-400 text-sm italic">"I'd love to learn more about your career path."</p>
+                        </div>
+                    </div>
+                    <div class="flex gap-3">
+                        <button onclick="accept(${i})" class="bg-indigo-600 text-white px-8 py-3 rounded-2xl font-bold hover:bg-indigo-700 transition shadow-lg shadow-indigo-100">Accept Session</button>
+                        <button onclick="decline(${i})" class="bg-slate-50 text-slate-400 px-6 py-3 rounded-2xl font-bold hover:bg-red-50 hover:text-red-500 transition">Decline</button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function accept(index) {
+            let bookings = JSON.parse(localStorage.getItem('mentorshipBookings')) || [];
+            
+            // 1. Update Global Earnings
+            let earningsData = JSON.parse(localStorage.getItem('mentorEarnings')) || { total: 0, count: 0 };
+            earningsData.total += 50;
+            earningsData.count += 1;
+            localStorage.setItem('mentorEarnings', JSON.stringify(earningsData));
+
+            // 2. Remove the specific request
+            bookings.splice(index, 1);
+            localStorage.setItem('mentorshipBookings', JSON.stringify(bookings));
+
+            alert("Session accepted! $50.00 has been added to your earnings.");
+            renderRequests();
+        }
+
+        function decline(index) {
+            let bookings = JSON.parse(localStorage.getItem('mentorshipBookings')) || [];
+            bookings.splice(index, 1);
+            localStorage.setItem('mentorshipBookings', JSON.stringify(bookings));
+            renderRequests();
+        }
+
+        // LIVE LISTENER: If Mentee books in another tab, Mentor UI updates instantly
+        window.addEventListener('storage', (e) => {
+            if (e.key === 'mentorshipBookings') {
+                renderRequests();
+            }
+        });
+
+        window.onload = renderRequests;
+    </script>
+</body>
+</html>

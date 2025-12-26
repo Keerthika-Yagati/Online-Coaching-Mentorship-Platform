@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Mentor Dashboard | MentorFlow</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body class="bg-slate-50 flex h-screen">
+
+    <aside class="w-64 bg-indigo-950 p-6 flex flex-col shrink-0 text-indigo-200">
+        <div class="text-white text-2xl font-bold mb-10 tracking-tight">MentorHub</div>
+        <nav class="space-y-2 flex-1">
+            <a href="mentor-dashboard.html" class="bg-indigo-600 text-white p-3 rounded-xl flex items-center shadow-lg font-bold">
+                <i class="fas fa-home mr-3"></i> Overview
+            </a>
+            <a href="mentor-requests.html" class="p-3 flex items-center hover:bg-indigo-900 rounded-xl transition">
+                <i class="fas fa-envelope-open-text mr-3"></i> Requests
+            </a>
+            <a href="mentor-earnings.html" class="p-3 flex items-center hover:bg-indigo-900 rounded-xl transition">
+                <i class="fas fa-wallet mr-3"></i> My Earnings
+            </a>
+        </nav>
+        <a href="index.html" class="text-indigo-400 p-3 hover:text-white mt-auto"><i class="fas fa-sign-out-alt mr-2"></i> Exit</a>
+    </aside>
+
+    <main class="flex-1 p-10 overflow-y-auto">
+        <header class="mb-10">
+            <h1 class="text-3xl font-bold text-slate-800">Hello, <span id="mentorNameDisplay" class="text-indigo-600">Coach</span>!</h1>
+            <p class="text-slate-500">You have new mentorship requests waiting for review.</p>
+        </header>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-10">
+            <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm">
+                <p class="text-slate-400 text-xs font-bold uppercase mb-2">Total Earnings</p>
+                <p id="dashEarnings" class="text-3xl font-black text-slate-800">$0.00</p>
+            </div>
+            <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm">
+                <p class="text-slate-400 text-xs font-bold uppercase mb-2">Active Mentees</p>
+                <p class="text-3xl font-black text-slate-800">12</p>
+            </div>
+            <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm">
+                <p class="text-slate-400 text-xs font-bold uppercase mb-2">Rating</p>
+                <p class="text-3xl font-black text-amber-500">4.9 <i class="fas fa-star text-sm"></i></p>
+            </div>
+        </div>
+
+        <section class="bg-white p-8 rounded-3xl shadow-sm">
+            <h2 class="text-xl font-bold mb-4">Submit Verification Request</h2>
+            <p class="text-slate-500 mb-4">Upload your certificate to get verified by admin.</p>
+            <input type="text" id="certificateInput" placeholder="Certificate Name or URL" class="border px-4 py-2 rounded-lg w-full mb-4">
+            <button id="submitRequest" class="bg-indigo-600 text-white px-6 py-3 rounded-xl font-bold hover:bg-indigo-700 transition">Submit Request</button>
+        </section>
+    </main>
+
+    <script>
+        // Display mentor name
+        const user = JSON.parse(localStorage.getItem('currentUser'));
+        if(user) {
+            document.getElementById('mentorNameDisplay').innerText = user.name;
+        } else {
+            window.location.href = "login.html";
+        }
+
+        // Load earnings
+        const earnings = JSON.parse(localStorage.getItem('mentorEarnings')) || { total: 0 };
+        document.getElementById('dashEarnings').innerText = `$${earnings.total.toFixed(2)}`;
+
+        // Submit verification request
+        document.getElementById('submitRequest').onclick = function() {
+            const cert = document.getElementById('certificateInput').value.trim();
+            if(!cert) return alert("Please enter a certificate name or URL.");
+            const request = {
+                mentorName: user.name,
+                certificate: cert,
+                status: "Pending"
+            };
+            localStorage.setItem('mentorApprovalRequest', JSON.stringify(request));
+            alert("Verification request submitted!");
+            document.getElementById('certificateInput').value = '';
+        }
+    </script>
+</body>
+</html>

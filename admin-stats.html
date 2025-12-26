@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Platform Analytics | AdminHub</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body class="bg-slate-900 flex h-screen overflow-hidden text-slate-300">
+
+    <aside class="w-64 bg-black border-r border-slate-800 flex flex-col shrink-0">
+        <div class="p-8 text-red-500 font-black text-2xl tracking-tighter">
+            <i class="fas fa-shield-alt mr-2"></i> ADMIN
+        </div>
+        <nav class="flex-1 px-4 space-y-2">
+            <a href="admin-panel.html" class="p-3 rounded-xl flex items-center hover:bg-slate-800 transition">
+                <i class="fas fa-tasks mr-3 text-slate-500"></i> Verification Queue
+            </a>
+            <a href="admin-stats.html" class="bg-slate-800 text-white p-3 rounded-xl flex items-center shadow-lg">
+                <i class="fas fa-chart-line mr-3 text-blue-400"></i> Platform Stats
+            </a>
+        </nav>
+        <div class="p-6 border-t border-slate-800">
+            <a href="index.html" class="text-slate-500 hover:text-white flex items-center">
+                <i class="fas fa-sign-out-alt mr-2"></i> Exit System
+            </a>
+        </div>
+    </aside>
+
+    <main class="flex-1 p-12 overflow-y-auto">
+        <header class="mb-12">
+            <h1 class="text-4xl font-bold text-white mb-2">Platform Intelligence</h1>
+            <p class="text-slate-500">Global data overview of all user activities.</p>
+        </header>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-12">
+            <div class="bg-slate-800 p-8 rounded-3xl border border-slate-700 shadow-xl">
+                <p class="text-slate-500 text-xs font-bold uppercase tracking-widest mb-2">Total Platform Revenue</p>
+                <p id="totalRev" class="text-5xl font-black text-green-500 tracking-tighter">$0.00</p>
+                <div class="mt-4 text-xs text-slate-400">Based on $50 per accepted session</div>
+            </div>
+
+            <div class="bg-slate-800 p-8 rounded-3xl border border-slate-700 shadow-xl">
+                <p class="text-slate-500 text-xs font-bold uppercase tracking-widest mb-2">Mentee Projects</p>
+                <p id="totalProj" class="text-5xl font-black text-blue-400 tracking-tighter">0</p>
+                <div class="mt-4 text-xs text-slate-400">Total portfolio items uploaded</div>
+            </div>
+
+            <div class="bg-slate-800 p-8 rounded-3xl border border-slate-700 shadow-xl">
+                <p class="text-slate-500 text-xs font-bold uppercase tracking-widest mb-2">Pending Bookings</p>
+                <p id="totalBook" class="text-5xl font-black text-purple-400 tracking-tighter">0</p>
+                <div class="mt-4 text-xs text-slate-400">Active requests in the system</div>
+            </div>
+        </div>
+
+        <div class="bg-black/40 rounded-3xl border border-slate-800 p-8">
+            <h3 class="text-white font-bold mb-6 flex items-center">
+                <i class="fas fa-database mr-3 text-slate-600"></i> Live Data Feed
+            </h3>
+            <div class="space-y-4">
+                <div class="flex justify-between items-center p-4 bg-slate-800/50 rounded-2xl border border-slate-700/50">
+                    <span class="text-sm">Mentor Verification Status</span>
+                    <span id="verifyStatus" class="text-xs font-bold px-3 py-1 rounded-full bg-slate-700">None Pending</span>
+                </div>
+                <div class="flex justify-between items-center p-4 bg-slate-800/50 rounded-2xl border border-slate-700/50">
+                    <span class="text-sm">System Storage Used</span>
+                    <span class="text-xs font-bold text-blue-500">Local Browser Storage (Active)</span>
+                </div>
+            </div>
+            
+            <button onclick="resetSystem()" class="mt-10 text-red-500/50 hover:text-red-500 text-xs font-bold uppercase tracking-tighter transition">
+                <i class="fas fa-exclamation-triangle mr-2"></i> Factory Reset Platform Data
+            </button>
+        </div>
+    </main>
+
+    <script>
+        function updateStats() {
+            // Total Revenue
+            const earnings = JSON.parse(localStorage.getItem('mentorEarnings')) || { total: 0, count: 0 };
+            document.getElementById('totalRev').innerText = `$${earnings.total.toFixed(2)}`;
+
+            // Projects
+            const projects = JSON.parse(localStorage.getItem('menteeProjects')) || [];
+            document.getElementById('totalProj').innerText = projects.length;
+
+            // Bookings
+            const bookings = JSON.parse(localStorage.getItem('mentorshipBookings')) || [];
+            document.getElementById('totalBook').innerText = bookings.length;
+
+            // Verification Requests
+            const verifyReq = JSON.parse(localStorage.getItem('mentorApprovalRequest'));
+            const verifyDisplay = document.getElementById('verifyStatus');
+            
+            if (verifyReq && verifyReq.status === "Pending") {
+                verifyDisplay.innerText = "ACTION REQUIRED";
+                verifyDisplay.className = "text-xs font-bold px-3 py-1 rounded-full bg-red-500 text-white animate-pulse";
+            } else if (verifyReq && verifyReq.status === "Approved") {
+                verifyDisplay.innerText = "ALL CLEAR";
+                verifyDisplay.className = "text-xs font-bold px-3 py-1 rounded-full bg-green-500 text-white";
+            } else {
+                verifyDisplay.innerText = "NONE PENDING";
+                verifyDisplay.className = "text-xs font-bold px-3 py-1 rounded-full bg-slate-700";
+            }
+        }
+
+        function resetSystem() {
+            if(confirm("This will wipe all local data. Continue?")) {
+                localStorage.clear();
+                window.location.href = 'index.html';
+            }
+        }
+
+        window.onload = updateStats;
+    </script>
+</body>
+</html>

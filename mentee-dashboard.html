@@ -1,0 +1,72 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Overview | MentorFlow</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body class="bg-gray-50 flex h-screen">
+
+    <aside class="w-64 bg-slate-900 p-6 flex flex-col shrink-0">
+        <div class="text-white text-2xl font-bold mb-10 text-center">MentorFlow</div>
+        <nav class="space-y-2 flex-1">
+            <a href="mentee-dashboard.html" class="bg-blue-600 text-white p-3 rounded-lg flex items-center shadow-lg font-bold">
+                <i class="fas fa-th-large mr-3"></i> Overview
+            </a>
+            <a href="book-mentor.html" class="text-slate-400 p-3 rounded-lg flex items-center hover:bg-slate-800 transition">
+                <i class="fas fa-search mr-3"></i> Book Mentor
+            </a>
+            <a href="mentee-chat.html" class="text-slate-400 p-3 rounded-lg flex items-center hover:bg-slate-800 transition">
+                <i class="fas fa-comment-dots mr-3"></i> Messages
+            </a>
+        </nav>
+        <a href="index.html" class="text-red-400 p-3 hover:bg-red-900/20 rounded-lg"><i class="fas fa-sign-out-alt mr-2"></i> Logout</a>
+    </aside>
+
+    <main class="flex-1 p-10 overflow-y-auto">
+        <header class="mb-8">
+            <h1 class="text-3xl font-bold text-gray-800">Welcome back, <span id="userName" class="text-blue-600">User</span>!</h1>
+            <p class="text-gray-500">Here is what's happening with your learning journey.</p>
+        </header>
+        
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+            <div class="bg-white p-8 rounded-3xl shadow-sm border border-gray-100">
+                <h2 class="text-gray-400 uppercase text-xs font-bold mb-4">Current Goal</h2>
+                <p id="displayGoalName" class="text-2xl font-bold text-gray-800">No Goal Set</p>
+                <div class="w-full bg-gray-100 h-3 mt-6 rounded-full overflow-hidden">
+                    <div id="goalProgressBar" class="bg-blue-600 h-full transition-all duration-1000" style="width: 0%"></div>
+                </div>
+                <p class="mt-4 text-sm text-blue-600 font-bold" id="goalPercentText">0% Complete</p>
+            </div>
+
+            <div class="bg-blue-600 p-8 rounded-3xl shadow-lg text-white">
+                <h2 class="text-blue-200 uppercase text-xs font-bold mb-4">Next Session</h2>
+                <p class="text-2xl font-bold">Tomorrow, 2:00 PM</p>
+                <button class="mt-6 bg-white text-blue-600 px-6 py-2 rounded-xl font-bold text-sm">Join Call</button>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        window.onload = function() {
+            // 1. DISPLAY LOGGED IN USER NAME
+            const user = JSON.parse(localStorage.getItem('currentUser'));
+            if(user) {
+                document.getElementById('userName').innerText = user.name;
+            } else {
+                window.location.href = "login.html"; // Redirect if not logged in
+            }
+
+            // 2. LOAD GOALS
+            const saved = JSON.parse(localStorage.getItem('userGoal'));
+            if(saved) {
+                document.getElementById('displayGoalName').innerText = saved.name;
+                document.getElementById('goalProgressBar').style.width = saved.percent + "%";
+                document.getElementById('goalPercentText').innerText = saved.percent + "% Complete";
+            }
+        }
+    </script>
+</body>
+</html>

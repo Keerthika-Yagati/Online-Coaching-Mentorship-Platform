@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Messages | MentorFlow</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body class="bg-gray-50 flex h-screen">
+    <aside class="w-64 bg-slate-900 p-6 flex flex-col shrink-0">
+        <div class="text-white text-2xl font-bold mb-10">MentorFlow</div>
+        <nav class="space-y-2 flex-1">
+            <a href="mentee-dashboard.html" class="text-slate-400 p-3 rounded-lg flex items-center hover:bg-slate-800">
+                <i class="fas fa-th-large mr-3"></i> Overview
+            </a>
+            <a href="book-mentor.html" class="text-slate-400 p-3 rounded-lg flex items-center hover:bg-slate-800">
+                <i class="fas fa-search mr-3"></i> Book Mentor
+            </a>
+            <a href="mentee-chat.html" class="bg-blue-600 text-white p-3 rounded-lg flex items-center shadow-lg font-bold">
+                <i class="fas fa-comment-dots mr-3"></i> Messages
+            </a>
+            <a href="mentee-goals.html" class="text-slate-400 p-3 rounded-lg flex items-center hover:bg-slate-800">
+                <i class="fas fa-bullseye mr-3"></i> My Goals
+            </a>
+        </nav>
+    </aside>
+
+    <main class="flex-1 flex flex-col p-10">
+        <h1 class="text-3xl font-bold mb-8">Messages</h1>
+        <div class="bg-white rounded-3xl border flex-1 flex flex-col overflow-hidden shadow-sm">
+            <div id="chat-messages" class="flex-1 p-8 overflow-y-auto space-y-4 bg-gray-50">
+                <div class="flex items-start gap-3">
+                    <div class="bg-blue-600 text-white p-4 rounded-2xl rounded-tl-none shadow-md">
+                        Hi Alex! Let me know if you have questions about the roadmap.
+                    </div>
+                </div>
+            </div>
+            <div class="p-6 border-t bg-white flex gap-4">
+                <input id="chatInput" type="text" placeholder="Type your message..." class="flex-1 p-4 bg-gray-50 border rounded-2xl outline-none focus:ring-2 ring-blue-500">
+                <button onclick="sendMessage()" class="bg-blue-600 text-white px-8 rounded-2xl font-bold"><i class="fas fa-paper-plane"></i></button>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        function sendMessage() {
+            const input = document.getElementById('chatInput');
+            const container = document.getElementById('chat-messages');
+            if (input.value.trim() !== "") {
+                const bubble = `<div class="flex justify-end"><div class="bg-white border p-4 rounded-2xl rounded-tr-none shadow-sm">${input.value}</div></div>`;
+                container.insertAdjacentHTML('beforeend', bubble);
+                container.scrollTop = container.scrollHeight;
+                input.value = "";
+            }
+        }
+    </script>
+</body>
+</html>

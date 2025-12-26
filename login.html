@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Login | MentorFlow</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-slate-100 flex items-center justify-center min-h-screen">
+
+<div class="bg-white w-full max-w-md p-8 rounded-2xl shadow-lg">
+    <h2 class="text-3xl font-bold text-center mb-6 text-blue-600">MentorFlow</h2>
+
+    <!-- LOGIN FORM -->
+    <form onsubmit="login(event)">
+        <label class="block mb-2 font-semibold">Email</label>
+        <input type="email" id="email" required
+            class="w-full p-3 border rounded-lg mb-4">
+
+        <label class="block mb-2 font-semibold">Password</label>
+        <input type="password" id="password" required
+            class="w-full p-3 border rounded-lg mb-4">
+
+        <label class="block mb-2 font-semibold">Login As</label>
+        <select id="role" class="w-full p-3 border rounded-lg mb-6">
+            <option value="mentee">Mentee</option>
+            <option value="mentor">Mentor</option>
+        </select>
+
+        <button type="submit"
+            class="w-full bg-blue-600 text-white py-3 rounded-lg font-bold hover:bg-blue-700">
+            Login
+        </button>
+    </form>
+
+    <p class="text-center text-sm text-gray-500 mt-6">
+        New user?
+        <a href="register.html" class="text-blue-600 font-bold">Create account</a>
+    </p>
+</div>
+
+<script>
+function login(e) {
+    e.preventDefault();
+
+    const email = document.getElementById("email").value;
+    const role = document.getElementById("role").value;
+
+    // Fake login (localStorage)
+    const user = {
+        name: email.split("@")[0],
+        email,
+        role
+    };
+
+    localStorage.setItem("currentUser", JSON.stringify(user));
+
+    if (role === "mentee") {
+        window.location.href = "mentee-dashboard.html";
+    } else {
+        window.location.href = "mentor-dashboard.html";
+    }
+}
+</script>
+
+</body>
+</html>

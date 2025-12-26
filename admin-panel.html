@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Admin Control | MentorFlow</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body class="bg-slate-900 flex h-screen overflow-hidden">
+
+    <aside class="w-64 bg-slate-800 border-r border-slate-700 p-6 flex flex-col shrink-0">
+        <div class="text-red-500 text-2xl font-black mb-10 flex items-center">
+            <i class="fas fa-user-shield mr-2"></i> ADMIN
+        </div>
+        <nav class="space-y-2 flex-1">
+            <a href="admin-panel.html" class="bg-red-600 text-white p-3 rounded-xl flex items-center shadow-lg">
+                <i class="fas fa-check-circle mr-3"></i> Verify Mentors
+            </a>
+            <a href="admin-stats.html" class="text-slate-400 p-3 rounded-xl flex items-center hover:bg-slate-700">
+                <i class="fas fa-chart-pie mr-3"></i> System Stats
+            </a>
+        </nav>
+        <a href="index.html" class="text-slate-500 p-3 hover:text-white mt-auto flex items-center">
+            <i class="fas fa-power-off mr-2"></i> Logout
+        </a>
+    </aside>
+
+    <main class="flex-1 p-10 overflow-y-auto bg-slate-50">
+        <header class="mb-10">
+            <h1 class="text-3xl font-bold text-slate-800">Verification Requests</h1>
+            <p class="text-slate-500">Approve or Reject new mentor applications.</p>
+        </header>
+
+        <div class="bg-white rounded-3xl border shadow-sm overflow-hidden">
+            <table class="w-full text-left">
+                <thead class="bg-slate-50 border-b">
+                    <tr>
+                        <th class="p-6 text-xs font-bold uppercase text-slate-400">Mentor Name</th>
+                        <th class="p-6 text-xs font-bold uppercase text-slate-400">Certificate</th>
+                        <th class="p-6 text-xs font-bold uppercase text-slate-400">Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="request-table"></tbody>
+            </table>
+            <div id="no-req" class="p-20 text-center hidden">
+                <i class="fas fa-coffee text-slate-200 text-5xl mb-4"></i>
+                <p class="text-slate-400">All caught up! No pending requests.</p>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        function loadRequests() {
+            const req = JSON.parse(localStorage.getItem('mentorApprovalRequest'));
+            const tbody = document.getElementById('request-table');
+            const noReq = document.getElementById('no-req');
+
+            if (!req || req.status !== "Pending") {
+                noReq.classList.remove('hidden');
+                tbody.innerHTML = "";
+                return;
+            }
+
+            noReq.classList.add('hidden');
+            tbody.innerHTML = `
+                <tr class="hover:bg-slate-50">
+                    <td class="p-6 font-bold">${req.mentorName}</td>
+                    <td class="p-6 text-blue-600 underline">${req.certificate}</td>
+                    <td class="p-6 flex gap-2">
+                        <button onclick="updateStatus('Approved')" class="bg-green-600 text-white px-4 py-2 rounded-lg font-bold">Approve</button>
+                        <button onclick="updateStatus('Rejected')" class="bg-red-100 text-red-600 px-4 py-2 rounded-lg font-bold">Reject</button>
+                    </td>
+                </tr>
+            `;
+        }
+
+        function updateStatus(newStatus) {
+            const req = JSON.parse(localStorage.getItem('mentorApprovalRequest'));
+            req.status = newStatus;
+            localStorage.setItem('mentorApprovalRequest', JSON.stringify(req));
+
+            // If approved, add $50 to earnings
+            if(newStatus === "Approved") {
+                const earnings = JSON.parse(localStorage.getItem('mentorEarnings')) || { total: 0, count: 0 };
+                earnings.total += 50;
+                earnings.count += 1;
+                localStorage.setItem('mentorEarnings', JSON.stringify(earnings));
+            }
+
+            alert("Mentor " + newStatus);
+            loadRequests();
+        }
+
+        window.onload = loadRequests;
+    </script>
+</body>
+</html>
